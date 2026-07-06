@@ -1,0 +1,17 @@
+
+digraph Workflow {
+  graph [rankdir=LR, bgcolor="white", pad="0.2", nodesep="0.45", ranksep="0.5", fontname="DejaVu Sans"];
+  node [shape=box, style="rounded,filled", fillcolor="#F7FBFF", color="#1F4E79", fontname="DejaVu Sans", fontsize=10];
+  edge [fontname="DejaVu Sans", fontsize=9, color="#444444"];
+  A [label="1. Khách đặt phòng"];
+  B [label="2. Lễ tân xác nhận booking"];
+  C [label="3. Khách nhận phòng"];
+  D [label="4. Phòng chuyển trạng thái Đang sử dụng"];
+  E [label="5. Khách gọi món / dịch vụ"];
+  F [label="6. POS cập nhật đơn hàng"];
+  G [label="7. Khách trả phòng"];
+  H [label="8. Hệ thống tạo hóa đơn"];
+  I [label="9. Thanh toán"];
+  J [label="10. Phòng chuyển trạng thái Trống"];
+  A -> B -> C -> D -> E -> F -> G -> H -> I -> J;
+}

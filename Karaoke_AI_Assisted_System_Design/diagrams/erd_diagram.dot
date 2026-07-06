@@ -1,0 +1,27 @@
+
+digraph ERD {
+  graph [rankdir=LR, bgcolor="white", pad="0.15", nodesep="0.45", ranksep="0.9", fontname="DejaVu Sans"];
+  node [shape=record, fontname="DejaVu Sans", fontsize=9, style="filled", fillcolor="#F7FBFF", color="#1F4E79"];
+  edge [fontname="DejaVu Sans", fontsize=8, color="#444444"];
+
+  Branches [label="{BRANCHES|PK branch_id\lbranch_name\laddress\lphone\lstatus\l}"];
+  Users [label="{USERS|PK user_id\lFK branch_id\lfull_name\lusername\lpassword_hash\lrole\lstatus\l}"];
+  Rooms [label="{ROOMS|PK room_id\lFK branch_id\lroom_name\lroom_type\lcapacity\lhourly_price\lstatus\l}"];
+  Bookings [label="{BOOKINGS|PK booking_id\lFK room_id\lFK created_by\lcustomer_name\lcustomer_phone\lstart_time\lend_time\lstatus\lnote\l}"];
+  Services [label="{SERVICES|PK service_id\lservice_name\lcategory\lprice\lstatus\l}"];
+  Orders [label="{ORDERS|PK order_id\lFK booking_id\lFK created_by\lorder_time\lstatus\l}"];
+  OrderItems [label="{ORDER_ITEMS|PK item_id\lFK order_id\lFK service_id\lquantity\lunit_price\lsubtotal\l}"];
+  Invoices [label="{INVOICES|PK invoice_id\lFK booking_id\lroom_fee\lservice_fee\ldiscount\ltotal_amount\lstatus\lcreated_at\l}"];
+  Payments [label="{PAYMENTS|PK payment_id\lFK invoice_id\lpayment_method\lamount\lpaid_at\lstatus\l}"];
+
+  Branches -> Rooms [label="1 - N"];
+  Branches -> Users [label="1 - N"];
+  Users -> Bookings [label="1 - N creates"];
+  Rooms -> Bookings [label="1 - N"];
+  Bookings -> Orders [label="1 - N"];
+  Users -> Orders [label="1 - N creates"];
+  Orders -> OrderItems [label="1 - N"];
+  Services -> OrderItems [label="1 - N"];
+  Bookings -> Invoices [label="1 - 1"];
+  Invoices -> Payments [label="1 - N"];
+}

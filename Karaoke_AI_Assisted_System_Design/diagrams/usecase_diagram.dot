@@ -1,0 +1,41 @@
+
+digraph UseCase {
+  graph [rankdir=LR, bgcolor="white", pad="0.25", nodesep="0.35", ranksep="0.8", fontname="DejaVu Sans"];
+  node [fontname="DejaVu Sans", fontsize=10];
+  edge [fontname="DejaVu Sans", fontsize=9, color="#444444"];
+
+  Customer [shape=box, style="rounded,filled", fillcolor="#EAF2F8", label="Khách hàng"];
+  Receptionist [shape=box, style="rounded,filled", fillcolor="#EAF2F8", label="Nhân viên lễ tân"];
+  ServiceStaff [shape=box, style="rounded,filled", fillcolor="#EAF2F8", label="Nhân viên phục vụ"];
+  Manager [shape=box, style="rounded,filled", fillcolor="#EAF2F8", label="Quản lý chi nhánh"];
+  Admin [shape=box, style="rounded,filled", fillcolor="#EAF2F8", label="Quản trị viên hệ thống"];
+
+  subgraph cluster_system {
+    label="Karaoke Booking & POS System";
+    color="#1F4E79"; penwidth=1.5; style="rounded";
+    ViewRooms [shape=ellipse, label="Xem phòng và giá"];
+    MakeBooking [shape=ellipse, label="Đặt phòng"];
+    CancelBooking [shape=ellipse, label="Hủy đặt phòng"];
+    CheckIn [shape=ellipse, label="Nhận phòng"];
+    CheckOut [shape=ellipse, label="Trả phòng"];
+    CreateInvoice [shape=ellipse, label="Tạo hóa đơn"];
+    Payment [shape=ellipse, label="Thanh toán"];
+    AddService [shape=ellipse, label="Gọi món / thêm dịch vụ"];
+    UpdateOrder [shape=ellipse, label="Cập nhật đơn dịch vụ"];
+    ManageRooms [shape=ellipse, label="Quản lý phòng"];
+    ManageServices [shape=ellipse, label="Quản lý dịch vụ"];
+    ManageStaff [shape=ellipse, label="Quản lý nhân viên"];
+    ViewReports [shape=ellipse, label="Xem báo cáo"];
+    ManageBranches [shape=ellipse, label="Quản lý chi nhánh"];
+    ManageAccounts [shape=ellipse, label="Quản lý tài khoản"];
+    AssignRoles [shape=ellipse, label="Phân quyền"];
+  }
+
+  Customer -> ViewRooms; Customer -> MakeBooking; Customer -> CancelBooking;
+  Receptionist -> MakeBooking; Receptionist -> CheckIn; Receptionist -> CheckOut; Receptionist -> CreateInvoice; Receptionist -> Payment;
+  ServiceStaff -> AddService; ServiceStaff -> UpdateOrder;
+  Manager -> ManageRooms; Manager -> ManageServices; Manager -> ManageStaff; Manager -> ViewReports;
+  Admin -> ManageBranches; Admin -> ManageAccounts; Admin -> AssignRoles;
+  CheckOut -> CreateInvoice [label="include", style=dashed];
+  CreateInvoice -> Payment [label="include", style=dashed];
+}

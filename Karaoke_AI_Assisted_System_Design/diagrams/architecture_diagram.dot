@@ -1,0 +1,31 @@
+
+digraph Architecture {
+  graph [rankdir=TB, bgcolor="white", pad="0.2", nodesep="0.45", ranksep="0.55", fontname="DejaVu Sans"];
+  node [shape=box, style="rounded,filled", fillcolor="#F7FBFF", color="#1F4E79", fontname="DejaVu Sans", fontsize=10];
+  edge [fontname="DejaVu Sans", fontsize=9, color="#444444"];
+
+  Users [label="Users\nCustomer / Staff / Manager / Admin", fillcolor="#EAF2F8"];
+  UI [label="Web / Mobile App\nBooking UI, POS UI, Admin Dashboard"];
+  API [label="Backend API Gateway\nREST API + Validation + Logging"];
+  Auth [label="Authentication & Authorization\nLogin, JWT/Session, RBAC"];
+  Booking [label="Booking Management Service\nBooking, Check-in, Check-out"];
+  Room [label="Room Management Service\nRoom status, pricing, availability"];
+  POS [label="POS & Billing Service\nOrders, invoices, payments"];
+  Report [label="Reporting Service\nRevenue, occupancy, branch reports"];
+  DB [shape=cylinder, label="Relational Database\nUsers, Rooms, Bookings, Orders, Invoices", fillcolor="#FFF8E1"];
+  Backup [shape=cylinder, label="Backup Storage\nDaily backup", fillcolor="#FFF8E1"];
+
+  Users -> UI;
+  UI -> API;
+  API -> Auth;
+  API -> Booking;
+  API -> Room;
+  API -> POS;
+  API -> Report;
+  Auth -> DB;
+  Booking -> DB;
+  Room -> DB;
+  POS -> DB;
+  Report -> DB;
+  DB -> Backup [style=dashed, label="scheduled backup"];
+}

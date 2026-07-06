@@ -1,0 +1,59 @@
+Prompt 1:
+Bạn hãy đóng vai IT Consultant & System Analyst. Tôi đang làm bài kiểm tra thực hành AI-Assisted System Design. Hãy giúp tôi chọn một chủ đề hệ thống phù hợp, có ít nhất 3 module cốt lõi và ít nhất 3 actor. Ưu tiên chủ đề dễ thiết kế Use Case, ERD và viết SRS.
+
+Prompt 2:
+Tôi chọn chủ đề Hệ thống Quản lý Chuỗi Phòng hát Karaoke. Hãy xác định bối cảnh nghiệp vụ, phạm vi hệ thống, các actor chính và các module cốt lõi.
+
+Prompt 3:
+Hãy viết phần tổng quan SRS cho hệ thống Karaoke Booking & POS, bao gồm mục tiêu, vấn đề thực tế cần giải quyết, phạm vi hệ thống và lợi ích kỳ vọng.
+
+Prompt 4:
+Hãy phân tích chi tiết các actor trong hệ thống gồm Khách hàng, Nhân viên lễ tân, Nhân viên phục vụ, Quản lý chi nhánh và Quản trị viên hệ thống. Với mỗi actor, hãy nêu vai trò, quyền hạn và nhu cầu chính.
+
+Prompt 5:
+Hãy tạo danh sách User Stories cho từng actor theo định dạng: Là một [Actor], tôi muốn [Chức năng], để [Lợi ích]. Nội dung cần phản ánh đúng nghiệp vụ karaoke thực tế.
+
+Prompt 6:
+Hãy đề xuất các module chính của hệ thống, gồm Booking Management, Room Management, POS & Billing, User Management, Report Management. Với mỗi module, hãy mô tả chức năng chính, dữ liệu đầu vào và dữ liệu đầu ra.
+
+Prompt 7:
+Hãy viết yêu cầu chức năng chi tiết cho từng module. Mỗi yêu cầu có mã FR-xx, tên chức năng, actor liên quan, mức ưu tiên và mô tả ngắn gọn.
+
+Prompt 8:
+Hãy bổ sung quy trình nghiệp vụ chính từ đặt phòng đến thanh toán. Trình bày theo từng bước để dễ đưa vào tài liệu SRS.
+
+Prompt 9:
+Hãy bổ sung yêu cầu phi chức năng cho hệ thống, bao gồm hiệu năng, bảo mật, khả dụng, khả năng mở rộng, sao lưu dữ liệu, khả năng bảo trì và trải nghiệm người dùng.
+
+Prompt 10:
+Hãy tạo sơ đồ Use Case bằng Mermaid cho hệ thống Karaoke Booking & POS. Sơ đồ phải có các actor: Khách hàng, Nhân viên lễ tân, Nhân viên phục vụ, Quản lý chi nhánh, Quản trị viên hệ thống.
+
+Prompt 11:
+Sơ đồ Use Case đang thiếu chức năng thanh toán và quản lý hóa đơn. Hãy chỉnh sửa lại sơ đồ, bổ sung các use case: Đặt phòng, Hủy đặt phòng, Nhận phòng, Trả phòng, Gọi món, Tạo hóa đơn, Thanh toán, Quản lý phòng, Quản lý nhân viên, Xem báo cáo.
+
+Prompt 12:
+Hãy thiết kế ERD bằng Mermaid cho hệ thống. Các bảng chính gồm Branches, Users, Rooms, Bookings, Services, Orders, OrderItems, Invoices, Payments. Hãy định nghĩa rõ khóa chính, khóa ngoại và quan hệ 1-N hoặc 1-1.
+
+Prompt 13:
+ERD cần bổ sung trường trạng thái cho Booking, Room, Invoice và Payment. Hãy cập nhật lại bảng dữ liệu với các trường status phù hợp và giải thích ý nghĩa các trạng thái.
+
+Prompt 14:
+Hãy viết phần đặc tả dữ liệu cho từng bảng chính trong ERD, bao gồm tên bảng, mục đích, các trường quan trọng và ghi chú nghiệp vụ.
+
+Prompt 15:
+Hãy đề xuất kiến trúc hệ thống mức cao gồm Web/Mobile App, Backend API Gateway, Authentication Service, Booking Service, Room Service, POS & Billing Service, Reporting Service, Database và Backup Storage.
+
+Prompt 16:
+Hãy tạo sơ đồ kiến trúc hệ thống bằng Mermaid flowchart, thể hiện luồng tương tác giữa người dùng, web/mobile app, backend API, các service nghiệp vụ, database và backup storage.
+
+Prompt 17:
+Hãy bổ sung phần Business Rules cho hệ thống: quy tắc đặt phòng, quy tắc tính tiền phòng, quy tắc thanh toán, quy tắc trạng thái phòng và quy tắc phân quyền.
+
+Prompt 18:
+Hãy rà soát rủi ro hệ thống và đề xuất biện pháp kiểm soát, ví dụ trùng lịch đặt phòng, mất dữ liệu hóa đơn, nhân viên thao tác sai quyền, mất kết nối mạng.
+
+Prompt 19:
+Hãy chuẩn hóa toàn bộ tài liệu SRS thành văn phong học thuật, phù hợp sinh viên môn Ứng dụng AI trong học tập. Không để các câu văn thừa kiểu Here is your document hoặc I hope this helps.
+
+Prompt 20:
+Hãy kiểm tra xem tài liệu đã đáp ứng yêu cầu đề bài chưa: ít nhất 3 module, ít nhất 3 actor, có Use Case, có ERD, có kiến trúc hệ thống, có thể hiện quá trình iterative prompting. Nếu còn thiếu, hãy đề xuất chỉnh sửa cuối cùng.
